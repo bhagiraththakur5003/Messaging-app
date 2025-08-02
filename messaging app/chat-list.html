@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chats - Messaging App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-list-container">
+    <h2 id="welcomeUser">Your Chats</h2>
+    <ul id="chatList"></ul>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!loggedInUser) {
+      alert("Please login first.");
+      window.location.href = "index.html";
+    }
+
+    // Show username
+    document.getElementById("welcomeUser").innerText = `Welcome, ${loggedInUser.username}`;
+
+    // Sample chat list
+    const chats = [
+      { id: 1, name: "Alice", lastMessage: "Hey! How are you?" },
+      { id: 2, name: "Bob", lastMessage: "Are we meeting tomorrow?" },
+      { id: 3, name: "Charlie", lastMessage: "Check out this photo!" }
+    ];
+
+    function loadChats() {
+      const chatList = document.getElementById("chatList");
+      chatList.innerHTML = "";
+
+      chats.forEach(chat => {
+        const li = document.createElement("li");
+        li.textContent = `${chat.name}: ${chat.lastMessage}`;
+        li.onclick = () => openChat(chat.id, chat.name);
+        chatList.appendChild(li);
+      });
+    }
+
+    function openChat(chatId, chatName) {
+      window.location.href = `chat.html?chatId=${chatId}&chatName=${encodeURIComponent(chatName)}`;
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      alert("You have been logged out.");
+      window.location.href = "index.html";
+    }
+
+    window.onload = loadChats;
+  </script>
+</body>

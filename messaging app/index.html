@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Messaging App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username or Email" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <p>
+      Don't have an account? <a href="signup.html">Sign up here</a>
+    </p>
+  </div>
+
+  <script>
+    function login() {
+      const inputUser = document.getElementById("username").value.trim();
+      const inputPass = document.getElementById("password").value;
+
+      if (!inputUser || !inputPass) {
+        alert("Please fill in both fields.");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      // Check if user exists by username or email and password matches
+      const user = users.find(u => (u.username === inputUser || u.email === inputUser) && u.password === inputPass);
+
+      if (user) {
+        // Save logged-in user info in localStorage
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        alert(`Welcome back, ${user.username}!`);
+        window.location.href = "chat-list.html"; // Redirect to chat list
+      } else {
+        alert("Invalid username/email or password.");
+      }
+    }
+  </script>
+</body>
+</html>

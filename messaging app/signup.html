@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - Messaging App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create Account</h2>
+    <input type="text" id="new-username" placeholder="Choose a username" />
+    <input type="email" id="email" placeholder="Enter your email" />
+    <input type="password" id="new-password" placeholder="Create a password" />
+    <button onclick="signUp()">Sign Up</button>
+    <p>
+      Already have an account? <a href="index.html">Login here</a>
+    </p>
+  </div>
+
+  <script>
+    function signUp() {
+      const username = document.getElementById("new-username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("new-password").value;
+
+      if (!username || !email || !password) {
+        alert("Please fill in all fields.");
+        return;
+      }
+
+      if (!email.includes("@")) {
+        alert("Please enter a valid email.");
+        return;
+      }
+
+      // Get existing users from localStorage or empty array
+      let users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      // Check if username or email already exists
+      if (users.find(u => u.username === username)) {
+        alert("Username already taken.");
+        return;
+      }
+
+      if (users.find(u => u.email === email)) {
+        alert("Email already registered.");
+        return;
+      }
+
+      // Save new user
+      users.push({ username, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert(`Account created for ${username}! Please log in.`);
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
